@@ -1,0 +1,77 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,subcaption,booktabs}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,nicefrac}
+\usepackage{adjustbox,threeparttable,array,enumitem}
+
+% Draft only. Change to \compactdraftfalse for ICML's 9 pt captions and footnotes.
+\newif\ifcompactdraft
+\compactdrafttrue
+\captionsetup{skip=0.1in}
+\ifcompactdraft
+  \newcommand{\draftnotesize}{\fontsize{8.5pt}{10pt}\selectfont}
+  \DeclareCaptionFont{draftnote}{\draftnotesize}
+  \captionsetup{font=draftnote,labelfont={it,draftnote}}
+  \captionsetup[algorithm]{font=draftnote,labelfont={bf,draftnote},skip=0.1in}
+  \renewcommand{\footnotesize}{\draftnotesize}
+\fi
+
+\newcommand{\metric}[1]{\ensuremath{\mathbf{#1}}}
+\definecolor{cb_red}{HTML}{990000}
+\definecolor{cb_green}{HTML}{AAFF80}
+
+\icmltitlerunning{A Pipeline for Interpretable Neural Latent Discovery}
+\begin{document}
+
+\twocolumn[
+  \icmltitle{A Pipeline for Interpretable Neural Latent Discovery}
+  \begin{icmlauthorlist}
+    \icmlauthor{Jai Bhagat}{swc}
+    \icmlauthor{Anaya Pouget}{swc}
+    \icmlauthor{Sara Molas Medina}{ucl}
+  \end{icmlauthorlist}
+  \icmlaffiliation{swc}{Sainsbury Wellcome Centre, University College London, London, UK}
+  \icmlaffiliation{ucl}{University College London, London, UK}
+  \icmlcorrespondingauthor{Jai Bhagat}{jkbhagatio@gmail.com}
+  \icmlcorrespondingauthor{Anaya Pouget}{pouget.anaya@gmail.com}
+  \icmlcorrespondingauthor{Sara Molas Medina}{saramolas18@gmail.com}
+  \icmlkeywords{Neural population activity, interpretability, sparse dictionary learning}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Mechanistic understanding of the brain requires interpretability of large-scale neuronal computations. Many latent variable model approaches applied to such datasets excel at decoding but yield opaque latent spaces. We address this with NLDisco, a pipeline for interpretable neural latent discovery. Motivated by successful applications of sparse dictionary learning in AI mechanistic interpretability, NLDisco encourages hidden layer neurons in sparse encoder-decoder models to learn interpretable structure in dense neural activity. A flexible, open-source software package supports interpretable latent discovery across recording modalities and experimental paradigms. We validate the pipeline on both synthetic and real extracellular recordings across species and brain regions, showing that it recovers ground-truth features in synthetic data and reveals meaningful representations in real data. An end-to-end feature discovery comparison across neural latent variable models shows that NLDisco best facilitates discovery of interpretable neural representations, while its multi-session capabilities enable transfer of interpretations across recordings and provide a step towards a foundation model for interpretability. These results highlight the pipeline's potential to advance neuroscientific discovery and provide a foundation for future applications and extensions.
+\end{abstract}
+
+% Include individual sections
+\input{introduction/introduction}
+\input{related_work/related_work}
+\input{methods/methods}
+\input{results/results}
+\input{discussion/discussion}
+
+\clearpage
+% Omit acknowledgements during double-blind review.
+\section*{AI Disclosure Statement}
+We used generative AI to help write and run code, conduct machine learning experiments, analyze data, create schematics, and edit and format the manuscript. The authors reviewed the resulting code, analyses, figures, and text and take responsibility for the submitted work. In the open-ended discovery experiment, three independent Claude Sonnet 5.5 agents proposed interpretations of latents without knowing which model produced them. We tested those interpretations on held-out data (\autoref{subsubsection:rebuttal_discovery_comparison}).
+
+\section*{Impact Statement}
+NLDisco can help neuroscientists identify patterns in neural recordings and select hypotheses for follow-up experiments. A latent may track several behaviors that co-occur, so assigning it a single behavioral label can lead to misleading conclusions about neural function. We encourage researchers to test competing interpretations on independent recordings before using them to guide interventions. Applications to human recordings would also require safeguards against inferring sensitive information beyond the scope of participants' consent.
+
+\nocite{lenail_2019_nnsvg}
+\bibliographystyle{icml2027}
+\begingroup
+\setlength{\emergencystretch}{1em}
+\bibliography{references}
+\endgroup
+
+\appendix
+\onecolumn
+\input{appendix/appendix}
+
+\end{document}
