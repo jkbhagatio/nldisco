@@ -1,0 +1,18 @@
+% Session-specific unit mappings flank a shared encoder and latent dictionary.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+    box/.style={draw=black!60,rounded corners=1.5pt,minimum height=0.48cm,minimum width=2.05cm},
+    shared/.style={box,fill=black!5,minimum height=1.2cm},
+    conn/.style={->,>=stealth,draw=black!75}]
+    \node[font=\sffamily\bfseries\small] at (-1.33,.34) {e};
+    \node[shared,align=center] (core) at (5,0) {Shared temporal\\encoder};
+    \node[shared,align=center] (z) at (8.05,0) {Shared\\latents};
+    \draw[conn] (core) -- (z);
+    \foreach \s/\y/\col in {A/.36/teal,B/-.36/orange}{
+        \node at (0,\y) {Session \s};
+        \node[box,fill=\col!12] (in\s) at (2,\y) {Input map \s};
+        \node[box,fill=\col!12] (out\s) at (11,\y) {Decoder \s};
+        \node at (13.25,\y) {Session \s};
+        \draw[conn] (in\s) -- (core.west |- in\s);
+        \draw[conn] (z.east |- out\s) -- (out\s);
+    }
+\end{tikzpicture}

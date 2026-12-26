@@ -1,0 +1,13 @@
+\paragraph{Comparison with PCA and ICA.}
+How much of this structure can we find with a linear projection of the same 1-s windows? We apply principal component analysis (PCA) to the $11{,}981\times2{,}000$ matrix of flattened windows, retain 128 components, and fit independent component analysis (ICA) to the whitened PC scores~\citep{hyvarinen_1999_fastica}. We use the same recording for all five ICA initializations.
+
+For three of the four place fields the best-matching PC is one and the same, PC1, with opposite signs for field 2 and fields 3 and 4 (\autoref{fig:linear_baselines}a). ICA does remarkably well here. In every fit, four distinct components best match the four fields, with median absolute correlations of $0.944$, $0.966$, $0.934$ and $0.964$, respectively (\autoref{fig:linear_baselines}b). Interestingly, the components best matching the broad and narrow nested fields both have their largest squared mixing weights, summed over time, on the broad-field cell. Thus even a close match to a cell's tuning curve can leave some ambiguity as to which cell contributes most to the reconstruction.
+
+We also find individual components that distinguish forward from backward crossings of the first two fields (\metric{AUROC} $0.989$ for PC4 and $0.864$ for the median ICA fit, \autoref{fig:linear_baselines}c). Would inspecting their most extreme examples have suggested this interpretation? Of the 16 nonoverlapping windows with the highest forward-oriented scores anywhere in the recording, seven show forward movement for PC4 and six to eight for ICA, compared with 15 for the forward-preferring TW-SED latent in \autoref{figure:synthetic_temporal_features}. We detail the selection of these examples in Appendix~\ref{subsubsection:synthetic_results_details}.
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=0.96\linewidth]{figures/linear_baselines.pdf}
+    \caption{\textbf{Which features can we recover with linear components?} (\textbf{a,b}) For each place cell we show the exact field (dashed) and the best-matching component of 128, oriented to have positive correlation with the field. We center and scale each curve to unit standard deviation for display. Each orange curve corresponds to a separate ICA initialization. (\textbf{c}) For each fit we select the component and sign that best distinguish the two directions on crossings of fields 1 and 2 (top), then use that same component and sign across the track (bottom). Dots show position-matched \metric{AUROC}. Dotted line, chance.}
+    \label{fig:linear_baselines}
+\end{figure*}

@@ -1,20 +1,11 @@
 \section{Discussion}
 
-NLDisco discovers interpretable discrete and continuous, environmental and behavioral features across timescales and levels of abstraction. Individual sparse latents map representations to source neural activity and provide hypotheses for further analysis and experiments. Feature representations recur across training runs and remain stable within a subject over time. A model trained on one session transfers its latents' interpretations to other sessions by fitting new input and output mappings, supporting the potential for a foundation model for interpretability. And in end-to-end comparisons of feature discovery, NLDisco matches the best methods on prespecified feature recovery and yields the highest share of interpretable latents as assessed by an AI agent judge.
+We set out to discover what is represented in recordings of neural activity. In the macaque, for example, given a description of a movement, we could readily find a latent associated with it in each of the models we tested. How likely would we have been to come up with the description in the first place? In the mouse, PCA, ST-NDT and NLDisco each recovered the same five prespecified features, yet for every 32 latents inspected, on average fewer than one PCA component, two ST-NDT latents and about eleven NLDisco latents yielded interpretations that held up on separate data.
 
-\paragraph{Contributions.}
-\begin{itemize}[leftmargin=*, nosep, topsep=3pt]
-    \item We provide NLDisco, an open-source pipeline for discovering interpretable neural representations.
-    \item We introduce sparse encoder-decoders for temporally varying and nested features.
-    \item We evaluate on synthetic and real neural data across species, brain regions, conditions, and scales.
-    \item We benchmark NLDisco against other state-of-the-art LVMs, highlighting its advantages in discovering neural representations while showing it remains competitive in neural decoding and reconstruction.
-\end{itemize}
+One particularly useful outcome of interpreting an individual latent is that we can look for it again. In four separately spike-sorted recordings, we could follow the same wheel-associated latent across days. We could also work backwards. Having found a latent active shortly after food delivery in the second session we analyzed, we went back to the original recording and found a latent with the same preference (\autoref{fig:rebuttal_multisession_food}).
 
 \paragraph{Limitations.}
-\begin{itemize}[leftmargin=*, nosep, topsep=3pt]
-    \item Latent interpretability remains manual and partly subjective.
-    \item Learned latents reveal correlational structure, not causal mechanisms.  Causal claims require additional analyses with explicit assumptions.
-\end{itemize}
+What we can discover depends in part on what we measure. Even after accounting for the mouse's position, we cannot tell whether latent 52 tracks wheel rotation itself, the animal's posture, or the forelimb movements involved in turning the wheel. Our comparison of open-ended discovery concerns one recording, one fit per method and three instances of the same AI model, all given the same behavioral variables. Moreover, our transfer experiments use a single mouse and probe insertion, for which we can match units by position.
 
 \paragraph{Future work.}
-Extending empirical validation to other neural recording modalities, such as neuroimaging, would highlight the generality of NLDisco. Evaluating CLTs and SCCs, which are implemented in the codebase but not shown here, would support cross-region prediction and ``brain diffing'': distinguishing shared and divergent features across regions, sessions, or subjects. Finally, real-time identification of neural representational features could enable closed-loop experiments in which latent activation triggers precisely timed stimulation or task changes: such experiments would connect feature discovery to causal implications. We are excited to share NLDisco with the community and look forward to future applications using this work.
+Varying the resistance of the wheel while tracking the mouse's forelimbs could help distinguish representations of movement from those of its consequences. More generally, the ability to recognize a pattern of population activity as it occurs suggests closed-loop experiments in which activation of a particular latent triggers a change in the task or precisely timed stimulation.

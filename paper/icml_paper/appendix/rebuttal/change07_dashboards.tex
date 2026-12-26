@@ -1,4 +1,4 @@
-\subsubsection{Feature discovery with dashboards and AI agents}
+\subsection{Feature discovery with dashboards and AI agents}
 \label{subsubsection:rebuttal_dashboards_feature_discovery}
 
 This section expands on the \textit{Visualization and interpretation} paragraph of \hyperref[subsubsection:latents_evaluation_details]{\ref*{subsubsection:latents_evaluation_details}} and describes how dashboards and AI agents support feature discovery in practice.
@@ -28,19 +28,19 @@ The time and effort required vary with the number of latents, the number of reco
 % ---------------------------------------------------------------------------
 
 % --- Block 1: macaque reaching, latent 20 -----------------------------------
-\begin{figure}[!htbp]
+\begin{figure*}[!tp]
     \centering
     \includegraphics[width=\linewidth,height=.85\textheight,keepaspectratio]{figures/rebuttal/change07_dashboards/dashboard_churchland_latent20.pdf}
     \caption{\textbf{Example dashboard view for the macaque reaching recording.} One view of a dashboard that can be used in the feature discovery workflow, shown for latent 20 of the $D=192$, $k=16$ model of \hyperref[subsection:churchland_results]{\ref*{subsection:churchland_results}} (the \textit{fast leftward target reach} latent), using the 117,487 windows of the development trials. (\textbf{a}) Activation as a function of five kinematic variables: activation probability (blue) and mean activation as a fraction of the latent's 99th-percentile positive activation (gray), per bin. (\textbf{b}) Activation probability by hand velocity (light gray: fewer than 10 windows) and by target location, each with its own color scale, and activation as a function of time from movement onset. (\textbf{c}) The six strongest activating episodes, each from a different trial, above hand speed and velocity; dashed lines mark movement onset and end. (\textbf{d}) Six episodes sampled across the activation range: one window drawn at random from each of six equal-width intervals of the latent's positive activation, highest interval first. The dashboard steps from one latent to the next with the arrow keys.}
     \label{figure:rebuttal_dashboards_churchland}
-\end{figure}
+\end{figure*}
 % --- End of block 1 ----------------------------------------------------------
 
 % --- Block 2: mouse foraging, latent 109 of the D=256, k=12 model -----------
-\begin{figure}[!htbp]
+\begin{figure*}[!tp]
     \centering
     \includegraphics[width=\linewidth,height=.85\textheight,keepaspectratio]{figures/rebuttal/change07_dashboards/dashboard_aeon_d256_latent109.pdf}
     \caption{\textbf{Example dashboard view for the mouse foraging recording.} One view of a dashboard that can be used in the feature discovery workflow, shown for latent 109 of the $D=256$, $k=12$ model of \hyperref[subsubsection:aeon_results_additional]{\ref*{subsubsection:aeon_results_additional}} (the \textit{highest centroid-speed quintile} latent), using all 3,238,600 windows. (\textbf{a}) Activation as a function of wheel speed, centroid speed, distance to the patch, segmented image area, and movement heading relative to the patch and to the outward radial direction: activation probability (blue) and mean activation as a fraction of the latent's 99th-percentile positive activation (gray), per bin. (\textbf{b}) Activation probability by position in the arena and near the patch (red cross; light gray: fewer than 50 windows), and activation over the 18-hour recording in 5-minute bins. (\textbf{c}) The six strongest activating episodes, at least 20 s apart, above wheel speed, centroid speed, distance to the patch, and segmented area, for 10 s either side of each peak. (\textbf{d}) Six episodes sampled across the activation range: one window drawn at random from each of six equal-width intervals of the latent's positive activation, highest interval first.}
     \label{figure:rebuttal_dashboards_aeon}
-\end{figure}
+\end{figure*}
 % --- End of block 2 ----------------------------------------------------------

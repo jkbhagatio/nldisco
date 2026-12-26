@@ -1,4 +1,4 @@
-\subsubsection{Sensitivity to dictionary size}
+\subsection{Sensitivity to dictionary size}
 \label{subsubsection:rebuttal_dictionary_size}
 
 We retrain the NLDisco models of \autoref{subsection:churchland_results} (macaque, $k=16$) and \autoref{subsection:aeon_results} (Aeon, $k=12$) with $D\in\{512,1024\}$, keeping two Matryoshka levels at $D/2$ and $D$ and every other setting, dataset, and training schedule unchanged, with three seeds per size. We compare them with the paper's $D=192$ models and the saved $D=128$ and $D=256$ runs (one seed each; for the macaque, five additional $D=192$ seeds and, for Aeon, two additional $D=192$ seeds serve as a seed-to-seed reference). The same analysis on a second Aeon session (session B, same animal, 18 hours of the preceding day) uses its own $D=192$ model as the reference.
@@ -11,9 +11,9 @@ Dead latents increase with $D$ (\autoref{figure:rebuttal_dictionary_size}a): fro
 
 The paper's features persist at every size. The best-\metric{AUROC} latent for each description stays between $0.77$ and $0.99$ (\autoref{figure:rebuttal_dictionary_size}c,d), for example \textit{early leftward movement} $0.98$ at $D=192$ and $0.98$ at $D=1024$ and \textit{wheel activity} $0.92$ and $0.90$. Between $88\%$ and $92\%$ of the paper model's latents reappear at $D\geq256$ in the macaque and Aeon models and in session B, against $86\%$ (macaque) and $88\%$ (Aeon) between independently trained $D=192$ models (\autoref{figure:rebuttal_dictionary_size}e). The additional latents are mostly new: $69\%$ of the live latents at $D=1024$ in the macaque model ($691$ latents) and $57\%$ in the Aeon model ($439$ latents) have no counterpart in the paper's model, compared with $14\%$ and $12\%$ between $D=192$ seeds. In the macaque model, near-duplicates are essentially absent at every size (at most two latents). In the Aeon models, $34\%$ of the live latents of the paper's model are near-duplicates, and the share does not grow with size ($26\%$ at $D=1024$).
 
-\begin{figure}[!htbp]
+\begin{figure*}[!tp]
     \centering
     \includegraphics[width=\linewidth,height=.85\textheight,keepaspectratio]{figures/rebuttal/change08_dictsize/dictionary_size.pdf}
     \caption{\textbf{Dictionary-size sensitivity.} Columns: macaque model (Section~\ref{subsection:churchland_results}; $k=16$), Aeon model (Section~\ref{subsection:aeon_results}; $k=12$), and Aeon session B ($k=12$). Small dots are individual runs; lines connect means (three seeds at $D=512,1024$; macaque $D=192$: six seeds; Aeon $D=192$: three seeds; one seed otherwise). Open circles mark the paper's $D=192$ model. (\textbf{a}) Dead latents. (\textbf{b}) Training time relative to $D=192$: paper schedule (orange) and one optimization step on the GPU (blue). (\textbf{c,d}) \metric{AUROC} and \metric{Sel} of the best-\metric{AUROC} eligible latent for each of the paper's four feature descriptions (legend in c; Aeon: wheel activity, smaller area near the patch, fast centroid speed, fast outward movement). (\textbf{e}) Share of the paper's $D=192$ latents that reappear in the larger model (activation correlation $\geq0.5$), share of the larger model's live latents without such a counterpart, and share of live latents with a near-duplicate (correlation $\geq0.8$) in the same model; $D=192$ points compare independent seeds.}
     \label{figure:rebuttal_dictionary_size}
-\end{figure}
+\end{figure*}

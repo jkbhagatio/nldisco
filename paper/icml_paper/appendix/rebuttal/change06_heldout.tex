@@ -1,4 +1,4 @@
-\subsubsection{Held-out validation of latent interpretations}
+\subsection{Held-out validation of latent interpretations}
 \label{subsubsection:rebuttal_heldout}
 
 We test whether the feature descriptions of Sections~\ref{subsection:churchland_results} and~\ref{subsection:aeon_results} hold on data that never enters model fitting or latent selection. The descriptions are the paper's own: the four macaque descriptions and the four Aeon descriptions listed in \hyperref[subsubsection:churchland_results_additional]{\ref*{subsubsection:churchland_results_additional}} and \hyperref[subsubsection:aeon_results_additional]{\ref*{subsubsection:aeon_results_additional}}, with their numerical cutoffs unchanged.
@@ -14,18 +14,18 @@ For each feature and seed, the best-matching latent is the eligible latent with 
 \paragraph{Results.}
 \autoref{table:rebuttal_heldout_metrics} lists training-part and held-out scores. The held-out scores match the training-part scores for all eight features: mean differences are at most $0.032$ in any metric, \metric{AUROC} differences lie between $-0.008$ and $+0.019$, and \metric{Sel} differences between $-0.011$ and $+0.008$. The best-matching latent has a different index in different seeds, and in each seed its held-out \metric{AUROC} equals the highest held-out \metric{AUROC} of any eligible latent in the model. Choosing the latent with the highest \metric{Sel} instead (\autoref{table:rebuttal_heldout_metrics_sel}) gives the same agreement between parts, with differences of at most $0.047$ in \metric{Cov} and $0.029$ in \metric{Sel}.
 
-\begin{table}[!htbp]
+\begin{table*}[!tp]
     \centering
     \caption{\textbf{Training-part and held-out scores of the best-matching latents.} Mean $\pm$ standard deviation over three seeds. Each model is trained on the training part only, and the latent for each feature is the eligible latent with the highest \metric{AUROC} on the training part (indices for seeds 0, 1, 2 in parentheses). Macaque rows: 80\% of trials for training, validation and test trials held out. Aeon rows: whole 15-minute blocks held out. \metric{Cov}, \metric{Spec} and \metric{Sel} use native positive activation, except for \textit{wheel activity}, which uses a threshold fitted on the training part to a false-positive rate of $0.18$.}
     \label{table:rebuttal_heldout_metrics}
     {\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
     \input{figures/rebuttal/change06_heldout/heldout_metrics.tex}}
-\end{table}
+\end{table*}
 
-\begin{table}[!htbp]
+\begin{table*}[!tp]
     \centering
     \caption{\textbf{Training-part and held-out scores when the latent is chosen by \metric{Sel}.} As \autoref{table:rebuttal_heldout_metrics}, with the best-matching latent defined as the eligible latent with the highest \metric{Sel} on the training part. All rows, including \textit{wheel activity}, use native positive activation.}
     \label{table:rebuttal_heldout_metrics_sel}
     {\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
     \input{figures/rebuttal/change06_heldout/heldout_metrics_best_sel.tex}}
-\end{table}
+\end{table*}

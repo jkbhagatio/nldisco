@@ -1,4 +1,4 @@
-\subsubsection{End-to-end feature-discovery comparison}
+\subsection{End-to-end feature-discovery comparison}
 \label{subsubsection:rebuttal_discovery_comparison}
 
 We compare NLDisco with CEBRA-Time, LangevinFlow, ST-NDT, and PCA on end-to-end feature discovery on a second Aeon experiment session: a second 18-hour recording from the same mouse and probe insertion as the recording of Section~\ref{subsection:aeon_results}, taken one day earlier, spike-sorted separately and prepared in the same way: every method is fitted to the neural activity of one part of the recording, latents are inspected and interpreted on that part, and each interpretation is tested on a held-out part.
@@ -19,13 +19,13 @@ We score 12 features defined from the behavior variables alone, covering positio
 
 NLDisco, ST-NDT, and PCA each recover 5 of the 12 features: \textit{moving}, \textit{accelerating}, \textit{decelerating}, \textit{wheel spinning}, and \textit{wheel-bout onset} (\autoref{table:rebuttal_discovery_results}). CEBRA-Time recovers \textit{wheel spinning} and \textit{wheel-bout onset}, with the highest scores of any method on both (\metric{AUROC} $0.92$ and $0.95$; NLDisco $0.90$ and $0.93$), and LangevinFlow recovers none. No method recovers \textit{near the patch}, the four movement-direction features, \textit{moving toward the patch}, or \textit{fast wheel spinning}.
 
-\begin{table}[!htbp]
+\begin{table*}[!tp]
     \centering
     \caption{\textbf{Part A feature definitions.} Each feature is a condition on the behavior at the last bin of a window, compared against all other windows of the stated set; a window enters only if its whole 20-bin span has valid samples of the variables involved. The median wheel speed is computed on the discovery part. A wheel bout is wheel speed above $0.05$ turns/s, with pauses shorter than $0.2$ s filled and bouts shorter than $0.4$ s removed. ``\%'' is the share of compared held-out windows in which the condition holds.}
     \label{table:rebuttal_discovery_definitions}
     {\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.05}
     \input{figures/rebuttal/change03_discovery/part_a_definitions.tex}}
-\end{table}
+\end{table*}
 
 \paragraph{Part B: blind discovery.}
 From each method we draw 32 latents uniformly at random, without replacement and with a fixed seed, from the latents that are not constant on the discovery part; the same 160 latents go to every rater. For each latent, the same code builds one text card from the discovery part only. A card gives percentiles of the latent's values, the definition of its high state (every value above its minimum if the latent sits at its minimum in at least half of the windows, and the top 5\% of values otherwise, in which case the bottom 5\% defines a low state), the number and duration of high episodes and their share in each block of the recording, a tuning table for every behavior variable (share of windows, mean rank of the latent's value, and share of high and low windows per bin), a position map, and the behavior at a few example episodes. Cards carry a random identifier and neither the method nor the latent index.
@@ -36,15 +36,15 @@ A rule is evaluated on held-out windows with valid samples of its variables, exc
 
 The share of inspected latents with a validated interpretation, averaged over the three raters, is 33\% for NLDisco, 16\% for CEBRA-Time, 6\% for ST-NDT, 2\% for PCA, and 0\% for LangevinFlow (\autoref{table:rebuttal_discovery_results}). Fleiss' $\kappa$ over the 160 cards is $0.82$ for whether a latent has a validated interpretation and $0.92$ for whether a rule was given. The validated rules form the distinct features shown in \autoref{table:rebuttal_discovery_features}.
 
-\begin{table}[!htbp]
+\begin{table*}[!tp]
     \centering
     \caption{\textbf{Feature-discovery comparison summary} Part A: number of the 12 prespecified features whose selected latent has held-out \metric{AUROC} $\geq0.75$ and \metric{Sel} $\geq0.75$. Part B: validated interpretations among 32 randomly drawn latents per method. ``Share'' is the mean number of validated latents over the three raters divided by 32, ``Latents'' that mean with the range over raters in parentheses, ``Distinct features'' the number of clusters of validated rules to which the method contributes, and ``Rater min per validated'' the rater time per validated interpretation. Windows ending less than 1 s after a pellet trigger are excluded from latent selection, threshold fitting, and held-out scoring. The highest values are in bold.}
     \label{table:rebuttal_discovery_results}
     {\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
     \input{figures/rebuttal/change03_discovery/posthoc_pellet_summary.tex}}
-\end{table}
+\end{table*}
 
-\begin{table}[!htbp]
+\begin{table*}[!tp]
     \centering
     \caption{\textbf{Distinct features surfaced in Part B.} Each row is a cluster of validated rules, shown by a representative rule in the raters' rule language and the direction of the latent when the rule holds. Times are in seconds, positions in px, area in px$^2$, and speed in px/s. A check mark means that at least one validated rule of the method lies in the cluster.}
     \label{table:rebuttal_discovery_features}
@@ -59,4 +59,4 @@ The share of inspected latents with a validated interpretation, averaged over th
     4 & \texttt{speed $\geq$ 100} (low) & \checkmark & & & & \\
     \bottomrule
     \end{tabular*}}
-\end{table}
+\end{table*}

@@ -1,4 +1,4 @@
-\subsubsection{Spike-count reconstruction on held-out macaque trials}
+\subsection{Spike-count reconstruction on held-out macaque trials}
 \label{subsubsection:rebuttal_reconstruction}
 
 To compare how much of the recorded activity each method's representation retains, we reconstruct spike counts from the representations compared on these data (the 192-dimensional NLDisco level-192 latents of seed 1, CEBRA-Time, and LangevinFlow, and the 191-dimensional ST-NDT representation, whose width the model ties to the number of channels), using the saved representations and checkpoints without retraining. The target of each window is the vector of spike counts of all 191 channels in its final bin, the bin its representation is aligned to.
@@ -11,10 +11,10 @@ To compare how much of the recorded activity each method's representation retain
 
 With the shared readout, ST-NDT's representation reconstructs held-out spike counts best (0.253 bits per spike and 0.515 variance explained) (\autoref{table:rebuttal_reconstruction}). NLDisco and LangevinFlow reconstruct them equally well within the confidence intervals (bits per spike 0.156 and 0.159; variance explained 0.335 for both), and both are above CEBRA-Time (0.115 and 0.235). With each method's own decoder, NLDisco reconstructs best (0.155 bits per spike and 0.340 variance explained, compared with 0.148 and 0.314 for ST-NDT and 0.141 and 0.296 for LangevinFlow). NLDisco's 192 sparse latents thus retain as much information about the recorded activity as LangevinFlow's dense representation of the same width.
 
-\begin{table}[!htbp]
+\begin{table*}[!tp]
     \centering
     \caption{\textbf{Final-bin spike-count reconstruction on held-out test trials.} Each representation (192-dimensional; 191 for ST-NDT) predicts the counts of all 191 channels in the bin it is aligned to. The shared readout is the same validation-tuned L2 Poisson regression for every method; the native columns use each model's own decoder. Brackets: 95\% whole-trial bootstrap intervals. Column maxima at the displayed precision are bolded.}
     \label{table:rebuttal_reconstruction}
     {\small\setlength{\tabcolsep}{4pt}
     \input{figures/rebuttal/change10_reconstruction/reconstruction_table.tex}}
-\end{table}
+\end{table*}

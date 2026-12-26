@@ -4,6 +4,8 @@
 \usepackage{microtype,graphicx,subcaption,booktabs}
 \usepackage{xurl}
 \usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{placeins}
 \usepackage{icml2027}
 \usepackage{amsmath,amssymb,nicefrac}
 \usepackage{adjustbox,threeparttable,array,enumitem}
@@ -45,7 +47,12 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Mechanistic understanding of the brain requires interpretability of large-scale neuronal computations. Many latent variable model approaches applied to such datasets excel at decoding but yield opaque latent spaces. We address this with NLDisco, a pipeline for interpretable neural latent discovery. Motivated by successful applications of sparse dictionary learning in AI mechanistic interpretability, NLDisco encourages hidden layer neurons in sparse encoder-decoder models to learn interpretable structure in dense neural activity. A flexible, open-source software package supports interpretable latent discovery across recording modalities and experimental paradigms. We validate the pipeline on both synthetic and real extracellular recordings across species and brain regions, showing that it recovers ground-truth features in synthetic data and reveals meaningful representations in real data. An end-to-end feature discovery comparison across neural latent variable models shows that NLDisco best facilitates discovery of interpretable neural representations, while its multi-session capabilities enable transfer of interpretations across recordings and provide a step towards a foundation model for interpretability. These results highlight the pipeline's potential to advance neuroscientific discovery and provide a foundation for future applications and extensions.
+Many latent variable models of neural population activity excel at decoding behavior, but how readily can we discover what individual latents represent?
+We introduce NLDisco, an open-source pipeline for interpretable neural latent discovery, motivated by applications of sparse dictionary learning in AI mechanistic interpretability.
+We show that sparse encoder-decoders recover nested place fields and temporally extended features in simulated hippocampal activity, and identify features of reaching movements in macaque motor cortex.
+In a freely foraging mouse, we find a latent preferentially active when the animal turns a wheel to obtain food, and transfer this interpretation across four days of recording.
+We further compare end-to-end feature discovery across five methods on a second session from this mouse.
+While three methods each recover the same five of twelve prespecified features, inspection of randomly sampled latents yields interpretations that hold up on separate data for 33\% of NLDisco latents, compared with 0--16\% for the other methods.
 \end{abstract}
 
 % Include individual sections
@@ -71,7 +78,7 @@ NLDisco can help neuroscientists identify patterns in neural recordings and sele
 \endgroup
 
 \appendix
-\onecolumn
+\clearpage
 \input{appendix/appendix}
 
 \end{document}

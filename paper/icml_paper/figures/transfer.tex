@@ -1,0 +1,29 @@
+% Published scores in multisession_transfer_metrics.tex and multisession_controls.tex.
+\begin{tikzpicture}[x=1cm,y=9.5cm,font=\sffamily\scriptsize]
+  \definecolor{fit}{HTML}{196AA0}
+  \definecolor{match}{HTML}{CE641E}
+  \foreach \v in {0.7,0.8,0.9,1.0}{
+    \draw[black!18] (0,\v) -- (6.9,\v);
+    \node[left] at (0,\v) {\v};
+  }
+  \node[above right,inner sep=0pt] at (0,1.022) {AUROC};
+  \foreach \x/\name/\a/\b/\c/\d/\u/\v/\w in {
+    0/Wheel/.924/.893/.924/.913/.892/.910/.895,
+    1.77/Area/.849/.876/.847/.830/.875/.852/.847,
+    3.54/Speed/.778/.793/.756/.795/.790/.751/.777,
+    5.31/Direction/.872/.858/.837/.834/.865/.845/.847}{
+    \begin{scope}[xshift=\x cm]
+      \node[font=\sffamily\footnotesize] at (.8,.637) {\name};
+      \fill[black!80] (.2,\a) circle[radius=1.8pt];
+      \node at (.2,.678) {A};
+      \foreach \t/\s/\m/\f in {.6/B/\u/\b,1/C/\v/\c,1.4/D/\w/\d}{
+        \node at (\t,.678) {\s};
+        \draw[match,thick,fill=white] (\t-.078,\m) circle[radius=1.55pt];
+        \fill[fit] (\t+.078,\f) circle[radius=1.85pt];
+      }
+    \end{scope}
+  }
+  \fill[black!80] (1.75,1.034) circle[radius=1.8pt] node[right] {Original};
+  \draw[match,thick,fill=white] (3.23,1.034) circle[radius=1.55pt] node[right,black] {Zero-shot};
+  \fill[fit] (5.1,1.034) circle[radius=1.85pt] node[right,black] {Fitted};
+\end{tikzpicture}

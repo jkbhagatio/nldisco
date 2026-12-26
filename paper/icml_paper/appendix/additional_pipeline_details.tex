@@ -1,7 +1,9 @@
-\subsection{Additional pipeline details}
+\section{NLDisco implementation and training}
 \label{subsection:additional_pipeline_details}
 
-\subsubsection{Data preprocessing}
+\subsection{Data preprocessing}
+NLDisco takes a timebin-by-unit matrix. We provide utilities for binning spike times from spike sorters such as Kilosort~\citep{pachitariu_2016_kilosort}. Users may also supply preprocessed traces, e.g., one per region of interest extracted by Suite2p~\citep{pachitariu_2017_suite2p}.
+
 
 \paragraph{Spike binning and unit selection.}
 The Kilosort loader reads exported spike sample indices and cluster assignments, using a specified sampling rate, timebin duration, and recording interval. Spikes are counted in left-inclusive, right-exclusive timebins, retaining periods without spikes and preserving the correspondence between matrix columns and original cluster identifiers. Users may select units by identifier or cluster-quality label; no quality filtering is applied by default. Binning uses the exported acquisition timebase, while synchronization with behavioral measurements is handled separately.
@@ -12,7 +14,7 @@ Activity can be z-scored or min--max scaled across timebins independently for ea
 \paragraph{Window construction.}
 Consecutive timebins are grouped into windows of length $S$, with a configurable stride. When trial identifiers, session identifiers, timestamps, and validity masks are supplied, windows crossing corresponding boundaries, temporal gaps, or invalid observations are excluded. Restricting eligible timebins to a data partition also helps prevent windows from crossing training, validation, and test boundaries. For paired input and target windows, these restrictions apply to both windows; their pairing is defined before batching.
 
-\subsubsection{Model training}
+\subsection{Model training}
 \label{subsubsection:model_architecture_training}
 
 We use $S$ and $N$ for the input window length and unit count, $D$ latent dimensions, $B$ examples per batch, and training sparsity parameter $k$. The subscript $\mathrm{out}$ denotes target dimensions, allowing both window length and unit count to differ from the input in the transcoder case. The dataset defines batch pairs of inputs $\mathbf{Y}\in\mathbb{R}^{B\times S\times N}$ with targets $\mathbf{\Psi}\in\mathbb{R}^{B\times S_{\mathrm{out}}\times N_{\mathrm{out}}}$; the prediction $\hat{\mathbf{\Psi}}$ has the target's shape. Autoencoding is the special case $\mathbf{\Psi}=\mathbf{Y}$, with $S_{\mathrm{out}}=S$ and $N_{\mathrm{out}}=N$. ``Overcompleteness'' implies $D>N$.
@@ -38,7 +40,7 @@ where \hyperref[paragraph:reconstruction_loss_functions]{$\mathcal{E}$} denotes 
 
 \hyperref[algorithm:sed_model_training]{Algorithm 1} specifies one training step. The encoder $E_\theta$ is the single-bin, flat-window, or transformer-window encoder; the reconstruction indices $s=1,\ldots,S_{\mathrm{out}}$ and $n=1,\ldots,N_{\mathrm{out}}$ refer to target timebins and output units. The shift-equivariant variant uses time-indexed latent occurrences and a convolutional decoder, as described below.
 
-\begin{algorithm}[h]
+\begin{algorithm*}[!tp]
 \caption{Training step with one latent vector per input window}
 \label{algorithm:sed_model_training}
 \begin{algorithmic}[1]
@@ -62,7 +64,7 @@ where \hyperref[paragraph:reconstruction_loss_functions]{$\mathcal{E}$} denotes 
     \STATE Update parameters; normalize decoder atoms; update latent inactivity counters
 \STATE \textbf{end procedure}
 \end{algorithmic}
-\end{algorithm}
+\end{algorithm*}
 
 \paragraph{Reconstruction loss functions.}
 \label{paragraph:reconstruction_loss_functions}
@@ -95,12 +97,12 @@ For training optimization, we use Adam with no weight decay, an initial learning
 
 When monitoring training, it can be useful to distinguish three broad phases: 1) initial representation learning, when latents capture general structure; 2) specialization, when individual latents develop more distinct activation patterns; and 3) refinement, when those patterns undergo smaller adjustments. These phases are a qualitative guide rather than fixed stages that every run must exhibit.
 
-\subsubsection{Model evaluation}
+\subsection{Model evaluation}
 \label{subsubsection:model_evaluation_details}
 
 Model evaluation considers reconstruction fidelity, dictionary width $D$, and activation sparsity $k$ separately. NLDisco reviews dictionary quality via latent sparsity metrics (\autoref{figure:model_eval} top). The \metric{L0} norm measures the number of active latents in an example, set indirectly by the batch top-$k$ parameter, while the latent activation density visualizes the distribution of activation frequencies across latents. Together these metrics reveal whether the model has learned a code that uses many latents efficiently while avoiding common pitfalls such as ``representational collapse'' into too many constantly active latents and widespread ``feature death'' in which a large portion of the dictionary never activates. These sparsity metrics are complemented by a couple of reconstruction fidelity metrics: variance explained (\metric{R^2}) and cosine similarity of reconstruction-to-target neural activity across target units and timebins (\autoref{figure:model_eval} bottom). High scores indicate faithful reconstruction under these metrics. Importantly, more available latents $D$ or more active latents $k$ can improve reconstruction, but reconstruction alone does not establish latent interpretability: if the neural code is segmented across too many or too few latents, the resulting features may be difficult to interpret.
 
-\begin{figure}[!htbp]
+\begin{figure*}[!tp]
     \centering
     \includegraphics[width=\linewidth]{figures/model_eval.pdf}
     \caption{
@@ -108,7 +110,7 @@ Model evaluation considers reconstruction fidelity, dictionary width $D$, and ac
          This example uses Allen Institute Visual Coding Neuropixels data~\citep{siegle_2021_allen_datasets}. The SED model has $L=3$ nested Matryoshka levels with $(D_1,k_1)=(128,12)$, $(D_2,k_2)=(224,24)$, and $(D_3,k_3)=(320,36)$, and $B=1024$ examples per batch. Each level selects $Bk_\ell$ activation entries across the batch from its first $D_\ell$ latents. The recording contains $N=200$ units, and the model is trained on 182,868 single-bin examples ($S=1$) of 50-ms spike counts. The model exhibits an approximately normal distribution of the latent \metric{L0} norm, few dead or tonically active latents, and high neural reconstruction fidelity as measured by \metric{R^2} and cosine similarity across both units and examples, all indicators of healthy training.
     }
     \label{figure:model_eval}
-\end{figure}
+\end{figure*}
 
 Two optional diagnostics examine how individual latents support reconstruction and how well reconstruction preserves frequency content.
 
@@ -116,7 +118,8 @@ Two optional diagnostics examine how individual latents support reconstruction a
 
 \textit{Spectral reconstruction fidelity} compares each unit's target and reconstructed power spectral densities using Welch's method, with a specified bin duration and spectral segment duration. We assemble one reconstruction per physical timebin at a fixed position within the target window (its endpoint by default), and process contiguous stretches separately. Outputs include the spectra, integrated absolute spectral differences normalized by target power, and optional frequency-band power differences. Spectra are computed in the same normalized units as the targets; zero target power makes relative errors undefined. Matching spectra supports preservation of frequency content, but does not establish preservation of phase or event timing.
 
-\subsubsection{Latents evaluation}
+\FloatBarrier
+\section{Feature discovery and evaluation}
 \label{subsubsection:latents_evaluation_details}
 
 \paragraph{Visualization and interpretation.}
@@ -163,8 +166,8 @@ We fit the decoder by minimizing binary cross-entropy with an $\ell_2$ penalty o
 \label{eq:latent_decoder_loss}
 \begin{aligned}
 \mathcal L_{\mathrm{dec}}(\mathbf w,b)
-&= -\sum_{i=1}^{M}\left[y_i\log\widehat p_i+(1-y_i)\log(1-\widehat p_i)\right]
-+\frac{\lambda_{\mathrm{dec}}}{2}\|\mathbf w\|_2^2,\\
+&= -\sum_{i=1}^{M}\left[y_i\log\widehat p_i+(1-y_i)\log(1-\widehat p_i)\right]\\
+&\quad +\frac{\lambda_{\mathrm{dec}}}{2}\|\mathbf w\|_2^2,\\
 \widehat p_i &= \sigma\!\left(b+\mathbf w^\top\widetilde{\mathbf z}_i\right).
 \end{aligned}
 \end{equation}

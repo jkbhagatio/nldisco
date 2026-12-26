@@ -1,28 +1,40 @@
-\subsection{Additional results}
+\FloatBarrier
+\section{Synthetic place cell experiments}
 \label{subsection:additional_results}
-\begin{figure}[!htbp]
+\label{subsubsection:synthetic_results_details}
+\begin{figure*}[!tp]
     \centering
     \includegraphics[width=\linewidth]{figures/task_overview.png}
     \caption{\textbf{Schematic experiment assays for the three datasets.} (\textbf{a}) Simulated rat navigation along a linear track (Section~\ref{subsection:synthetic_results}). (\textbf{b}) Macaque visually guided reaching: after a go cue, hand movements guide a cursor to a visual target while avoiding virtual barriers~\citep{churchland_2012_population_dynamics} (Section~\ref{subsection:churchland_results}). (\textbf{c}) Mouse foraging in an Aeon arena with a single food patch, where turning a small wheel provides access to food;~\citep{campagner_2025_aeon_platform} (Section~\ref{subsection:aeon_results})}
     \label{figure:task_overview}
-\end{figure}
-
-All results are reproduced in publicly available notebooks -- see \hyperref[subsection:software_data_availability]{Software and data availability}.
+\end{figure*}
 
 \input{appendix/additional_results/additional_synthetic_results}
 
+\FloatBarrier
+\section{Macaque reaching experiments}
+\label{subsubsection:churchland_results_additional}
 \input{appendix/additional_results/additional_churchland_results}
+\input{appendix/rebuttal/change10_reconstruction}
 
+\FloatBarrier
+\section{Feature discovery during naturalistic foraging}
+\label{subsubsection:aeon_results_additional}
 \input{appendix/additional_results/additional_aeon_results}
-
 \input{appendix/rebuttal/change03_discovery}
 
+\FloatBarrier
 \input{appendix/rebuttal/change02_multisession}
 
-\input{appendix/rebuttal/change05_batchsize}
+\FloatBarrier
+\input{appendix/rebuttal/change04_allen}
 
+\section{Sensitivity analyses and held-out validation}
+\label{app:sensitivity}
+\input{appendix/rebuttal/change05_batchsize}
+\input{appendix/rebuttal/change08_dictsize}
+\input{appendix/rebuttal/change09_thresholds}
 \input{appendix/rebuttal/change06_heldout}
 
-\input{appendix/rebuttal/change08_dictsize}
-
-\input{appendix/rebuttal/change04_allen}
+\clearpage
+\input{appendix/training_time_comparison}

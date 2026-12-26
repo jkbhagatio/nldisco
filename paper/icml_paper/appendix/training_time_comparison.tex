@@ -1,4 +1,4 @@
-\paragraph{Methods' training time comparison.}
+\section{Computational performance}
 \label{paragraph:training_time_comparison}
 
 We compare the fixed 192-dimensional NLDisco, CEBRA-Time, and LangevinFlow
@@ -19,9 +19,9 @@ optimizer construction, checkpoint writing, and latent export. Each fit
 starts in a fresh process, without discarded training warm-up updates.
 External experiment tracking is disabled. All fits use four CPU threads and PyTorch 2.5.1 with CUDA 12.1. GPU process occupancy was sampled every two seconds; no competing compute process is observed on the benchmark GPU. Other GPUs on the host were not reserved.
 
-\begin{figure}[htbp]
+\begin{figure}[!t]
     \centering
-    \includegraphics[width=0.8\linewidth]{figures/rebuttal/change01_stndt/training_time_h100.pdf}
+    \includegraphics[width=\linewidth]{figures/rebuttal/change01_stndt/training_time_h100.pdf}
     \caption{\textbf{LVM training time comparison.}
     All three models expose a \textbf{192-dimensional latent
     representation}: NLDisco's largest dictionary (with a nested 96-dimensional
